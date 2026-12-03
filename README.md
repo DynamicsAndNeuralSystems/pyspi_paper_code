@@ -8,6 +8,17 @@ This repository provides python and R code (and data) to reproduce figures prese
 
 We provide both precomputed `.csv` files, with which to recreate the figures, as well as scripts to generate these `.csv` files from scratch.
 
+## Correction: parcel order in the fMRI case study (December 2026)
+
+In the version of [`dataset_processing/parse_datasets_for_pyspi.R`](dataset_processing/parse_datasets_for_pyspi.R) used for the paper, the 114 parcel time series of the rest vs film fMRI dataset were given the wrong names.
+The script named the data columns with the rows of [`data/Yeo_parc_info.csv`](data/Yeo_parc_info.csv), which are sorted alphabetically, whereas the columns of the data files follow the parcel order given by the `Index` column of that file.
+As a result, each of the seven "network" time series in the fMRI case study was the average of a mixture of parcels from several Yeo networks rather than the parcels of the named network, so the network names attached to the fMRI results in Figure 3 do not correspond to the Yeo-7 networks.
+The smartwatch activity and EEG state datasets, and Figure 2, are not affected.
+
+The script now sorts the parcel table by `Index` before naming the columns.
+The precomputed fMRI files (the `.feather` files on Zenodo and the fMRI results in the `.csv` files in `data/`) were produced before this fix: they reproduce the published figure, not the corrected analysis.
+If you ran the script before this fix, delete `Rest_vs_Film_fMRI/processed_data/Rest_vs_Film_fMRI_TS_Yeo7.feather` from your data folder so that it is regenerated, and then recompute the SPIs and classifiers for the fMRI dataset.
+
 ## Download pyspi and create an environment
 
 First, download [`pyspi`](https://github.com/DynamicsAndNeuralSystems/pyspi) and create a conda environment to install the package [as per the documentation](https://pyspi-toolkit.readthedocs.io/en/latest/).

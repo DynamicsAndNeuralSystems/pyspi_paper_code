@@ -216,7 +216,11 @@ feather::write_feather(sample_metadata, glue("{data_path}/SelfRegulationSCP1/Sel
 
 ################################################################################
 # Rest vs film fMRI data
-Yeo_parc_info <- read.table("../data/Yeo_parc_info.csv", header=T, sep=",")
+# The rows of Yeo_parc_info.csv are sorted by name, but the 114 columns of each
+# time-series file follow the parcel order of the original data (the Index column),
+# so sort by Index before using the names as column names
+Yeo_parc_info <- read.table("../data/Yeo_parc_info.csv", header=T, sep=",") %>%
+  arrange(Index)
 
 # Download data to your repository if you don't already have it
 if (!file.exists(glue("{data_path}/Rest_vs_Film_fMRI/processed_data/Rest_vs_Film_fMRI_TS_Yeo7.feather"))) {
